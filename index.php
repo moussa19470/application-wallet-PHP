@@ -144,7 +144,7 @@ function saisirTelephone(): string {
 }
 
 function saisirMontant(): int {
-    return (int) readline("Entrez le montant a deposer : ");
+    return (int) readline("Entrez le montant : ");
 }
 
 // fonctions de validation
@@ -211,7 +211,7 @@ function faireUnDepot(): void {
 
     enregistrerUneTransaction($index,$montant);
 
-    afficheMessage("Depot effectue avec succes\n");
+    afficheMessage("Depot réussie \n");
 }
 
 // fonction pour calculer les fraies 
@@ -260,7 +260,8 @@ function calculFrais( float $montant): float {
        return ;
     }
     miseAjourSolde($index, $montant,$frais);
-    enregistrerUneTransaction($index,$montant);
+    $montantNegatif = $montant * -1;
+    enregistrerUneTransaction($index,$montantNegatif);
     afficheMessage("retrait réussie");
   }
 
